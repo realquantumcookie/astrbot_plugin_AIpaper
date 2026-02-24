@@ -27,6 +27,7 @@ class Main(star.Star):
         self.target_groups = self._parse_target_groups(self.config.get("target_groups"))
         self.push_time = self.config.get("push_time", "09:00")
         self.extra_message = self.config.get("extra_message", "")
+        self.arxiv_categories = self._parse_arxiv_categories(self.config.get("arxiv_categories"))
         
         default_prompt = (
             "你是一个专业的 AI 论文解读助手。\n\n"
@@ -78,6 +79,18 @@ class Main(star.Star):
         if isinstance(config_val, str):
             return [g.strip() for g in re.split(r'[,，]', config_val) if g.strip()]
         return []
+
+    def _parse_arxiv_categories(self, config_val):
+        default = ["cs.AI", "cs.CV", "cs.CL"]
+        if not config_val:
+            return default
+        if isinstance(config_val, list):
+            cats = [str(c).strip() for c in config_val if str(c).strip()]
+            return cats if cats else default
+        if isinstance(config_val, str):
+            cats = [c.strip() for c in re.split(r'[,，]', config_val) if c.strip()]
+            return cats if cats else default
+        return default
 
     def _load_history(self):
         if os.path.exists(self.history_file):
@@ -144,7 +157,8 @@ class Main(star.Star):
                 return None
 
     async def fetch_latest_paper(self):
-        url = "http://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CV+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=50"
+        category_query = "+OR+".join(f"cat:{cat}" for cat in self.arxiv_categories)
+        url = f"http://export.arxiv.org/api/query?search_query={category_query}&sortBy=submittedDate&sortOrder=descending&max_results=50"
         feed = await self._call_arxiv_api(url)
         
         if not feed or not feed.entries:

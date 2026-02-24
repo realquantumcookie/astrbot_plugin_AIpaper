@@ -1,6 +1,6 @@
 # AstrBot Daily AI Paper | 每日 AI 论文推送插件
 
-这是一个为 [AstrBot](https://github.com/Soulter/AstrBot) 设计的插件，能够每日定时自动从 ArXiv 获取最新的 AI 领域（cs.AI, cs.CV, cs.CL）热门论文，生成中文解读，并推送到指定的 QQ 群。
+这是一个为 [AstrBot](https://github.com/Soulter/AstrBot) 设计的插件，能够每日定时自动从 ArXiv 获取指定领域（默认: cs.AI, cs.CV, cs.CL，可自定义配置）的最新热门论文，生成中文解读，并推送到指定的 QQ 群。
 
 ## ✨ 功能特性
 
@@ -31,6 +31,7 @@ pip install -r requirements.txt
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
+| `arxiv_categories` | string | `"cs.AI,cs.CV,cs.CL"` | 要扫描的 ArXiv 分类列表，多个分类用英文逗号分隔 (例如: `cs.AI,cs.LG,stat.ML`)。完整分类列表请参考 [ArXiv 分类列表](https://arxiv.org/category_taxonomy) |
 | `target_groups` | string | `""` | 每日推送的目标群号列表，多个群号用英文逗号分隔 (例如: `123456,789012`) |
 | `push_time` | string | `"09:00"` | 每日自动推送的时间 (格式 `HH:MM`) |
 | `proxy` | string | `""` | 访问 ArXiv 的 HTTP 代理地址 (如 `http://127.0.0.1:7890`)，国内用户建议配置，留空则直连 |

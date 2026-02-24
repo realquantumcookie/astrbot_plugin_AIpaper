@@ -1,4 +1,9 @@
 {
+  "arxiv_categories": {
+    "description": "要扫描的 ArXiv 分类列表，多个分类用英文逗号分隔 (例如: cs.AI,cs.CV,cs.CL,cs.LG)。完整分类列表请参考 https://arxiv.org/category_taxonomy",
+    "type": "string",
+    "default": "cs.AI,cs.CV,cs.CL"
+  },
   "target_groups": {
     "description": "每日推送的目标群号列表，多个群号用英文逗号分隔 (例如: 123456,789012)",
     "type": "string",
